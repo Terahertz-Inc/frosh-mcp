@@ -1,5 +1,6 @@
 # Frosh MCP Server: search and read the Frosh docs from any AI agent
 
+[![npm](https://img.shields.io/npm/v/frosh-mcp.svg)](https://www.npmjs.com/package/frosh-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-listed-green)](https://registry.modelcontextprotocol.io/v0.1/servers?search=org.frosh%2Fmcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -13,12 +14,12 @@ Read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server
 | Endpoint | `https://frosh.org/mcp` |
 | Transport | Streamable HTTP (stateless, JSON responses) |
 | Auth | None for public docs/blog tools. Optional Bearer API key for `wiki_*` tools on your own Frosh cloud wiki |
-| Registry name | `org.frosh/mcp` (see [`server.json`](server.json)) |
+| Registry name | `org.frosh/mcp`, version 0.2.1 (see [`server.json`](server.json)) |
 | npm package | [`frosh-mcp`](https://www.npmjs.com/package/frosh-mcp) (stdio proxy) |
 
 ## Tools
 
-Public tools are read-only and idempotent. They only see public frosh.org documentation, blog posts and the product overview. They cannot see or change any wiki, account or backup.
+As of server version 0.2.1. Public tools are read-only and idempotent. They only see public frosh.org documentation, blog posts and the product overview. They cannot see or change any wiki, account or backup.
 
 | Tool | What it does |
 |---|---|
@@ -27,7 +28,17 @@ Public tools are read-only and idempotent. They only see public frosh.org docume
 | `list_pages` | Every public page the server can read, optionally filtered by `section` |
 | `about_frosh` | What Frosh is, plus key links (docs, quickstart, blog, desktop download) |
 
-`wiki_*` tools (when present on the live server) act on the caller's own Frosh cloud wiki and need a Frosh API key as a Bearer token. They are not covered by the public read-only guarantee above.
+### Your own wiki (Frosh API key)
+
+These act only on the Frosh cloud wiki that owns the key. Create a key in your Frosh Settings or with `froshwiki apikey generate`, then send it as `Authorization: Bearer frsh_…` (or set `FROSH_API_KEY` for the npm stdio package). They are not covered by the public read-only guarantee above.
+
+| Tool | What it does |
+|---|---|
+| `wiki_status` | Your wiki's URL, VM state, privacy mode, MediaWiki version and plan |
+| `wiki_page_list` | Page titles in your wiki |
+| `wiki_page_read` | One page as wikitext (default) or HTML |
+| `wiki_page_search` | Full-text search of your wiki's pages |
+| `wiki_page_write` | **Writes.** Create a page or replace an existing page's full content. Agents should show the title and content and get the user's approval first |
 
 ## Install
 
@@ -110,7 +121,8 @@ Public tools are docs-only. To manage pages, users and backups on your own wiki,
 
 - [frosh.org](https://frosh.org)
 - [Docs](https://frosh.org/docs) · [Blog](https://frosh.org/blog) · [Desktop app](https://frosh.org/desktop-download)
-- [Contact](https://frosh.org/contact) · [Issues](../../issues)
+- [Contact](https://frosh.org/contact) · [Privacy](https://frosh.org/privacy) · [Issues](../../issues)
+- Support: support@frosh.org
 
 ## License
 
